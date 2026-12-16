@@ -1,0 +1,55 @@
+<UserControl x:Class="HongguoClient.Views.TheatrePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0" Margin="0,0,0,18" LastChildFill="False">
+      <StackPanel>
+        <TextBlock Text="剧场" Style="{StaticResource PageTitle}" />
+        <TextBlock Style="{StaticResource PageSubtitle}">
+          <Run Text="完整榜单浏览 · 可切换热播 / 推荐 / 新剧 · 共 " />
+          <Run Text="{Binding RankItems.Count, Mode=OneWay}" />
+          <Run Text=" 部" />
+        </TextBlock>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+        <ComboBox ItemsSource="{Binding Boards}" DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedBoard}" Width="160" Margin="0,0,8,0" />
+        <Button Content="刷新" Command="{Binding LoadRankCommand}" Style="{StaticResource GhostButton}" />
+      </StackPanel>
+    </DockPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="0,0,6,0">
+        <TextBlock Text="切换榜单" Style="{StaticResource SectionTitle}" Margin="0,0,0,10" />
+        <WrapPanel Margin="0,0,0,22">
+          <RadioButton x:Name="BoardHot" Content="热播榜" Style="{StaticResource GenreChipStyle}"
+                       GroupName="TheatreBoard" Tag="hot" IsChecked="True" Checked="OnBoardChipChecked" />
+          <RadioButton x:Name="BoardRecommend" Content="推荐榜" Style="{StaticResource GenreChipStyle}"
+                       GroupName="TheatreBoard" Tag="recommend" Checked="OnBoardChipChecked" />
+          <RadioButton x:Name="BoardNew" Content="新剧榜" Style="{StaticResource GenreChipStyle}"
+                       GroupName="TheatreBoard" Tag="new" Checked="OnBoardChipChecked" />
+        </WrapPanel>
+
+        <DockPanel Margin="0,0,0,10" LastChildFill="False">
+          <TextBlock Text="{Binding BrowseListTitle}" Style="{StaticResource SectionTitle}" />
+          <TextBlock DockPanel.Dock="Right" Style="{StaticResource MetaText}"
+                     VerticalAlignment="Center" Text="点封面看详情 · 首页只展示精选" />
+        </DockPanel>
+        <!-- 全宽自适应海报墙: 点封面 → 全宽详情页 -->
+        <ItemsControl ItemsSource="{Binding RankItems}" ItemTemplate="{StaticResource PosterCardTemplate}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

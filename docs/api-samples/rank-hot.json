@@ -1,0 +1,42 @@
+{
+  "board": "hot",
+  "name": "漫剧热播榜",
+  "items": [
+    {
+      "rank": 1,
+      "series_id": "7714349585551854654",
+      "title": "废土黑作坊：从造一级弹开始第三季",
+      "episode_cnt": 119,
+      "score": "8.1",
+      "play_cnt": 7659674,
+      "hot": "",
+      "copyright": "幻漫星河广西科技有限公司",
+      "cover": "https://p3-reading-sign.fqnovelpic.com/novel-pic/960581e86c579c8c26e6e74b37f36749~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=ae45642e&x-expires=1801923078&x-signature=AwN7Zjy12aI6UH%2F28vbOqJu0GzY%3D",
+      "intro": "解封第十天，苏默为洗白私藏的能量块借打捞器出海，本想演戏掩人耳目，竟真从海底捞到第二块，顺势高调出货"
+    },
+    {
+      "rank": 2,
+      "series_id": "7703596559572667454",
+      "title": "灵葫仙缘：凡夫问道",
+      "episode_cnt": 1000,
+      "score": "8.0",
+      "play_cnt": 47800142,
+      "hot": "",
+      "copyright": "武汉回声匣子文化传媒有限公司",
+      "cover": "https://p3-reading-sign.fqnovelpic.com/novel-pic/db7268a8e4f5fa63152334ae651b373b~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=ae45642e&x-expires=1801923078&x-signature=0k2k7vZwWnbESNYmtU9mQpVy8cI%3D",
+      "intro": "二狗子原地修仙——还是被老骗子忽悠的那种。一个连猪食都要偷吃的苦命庄稼汉，意外捡到神葫芦，水能种地、"
+    },
+    {
+      "rank": 3,
+      "series_id": "7711686067681758270",
+      "title": "贴地武夫，谁教他练剑起飞的！第一季",
+      "episode_cnt": 655,
+      "score": "8.1",
+      "play_cnt": 35691236,
+      "hot": "",
+      "copyright": "创象影视",
+      "cover": "https://p3-reading-sign.fqnovelpic.com/novel-pic/d317065735fdf8c89fa43e5766d515a4~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=ae45642e&x-expires=1801923078&x-signature=UHRjogY%2F%2BowjTDT5dcyL8za6xC4%3D",
+      "intro": "武夫秦关奉师父之命下山入赘南家，机缘救下身中寒毒的南柔，两人互生情愫。他看似无灵力，实则实力强横，凭"
+    }
+  ]
+}

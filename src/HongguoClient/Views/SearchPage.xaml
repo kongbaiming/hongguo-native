@@ -1,0 +1,77 @@
+<UserControl x:Class="HongguoClient.Views.SearchPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Margin="0,0,0,18">
+      <TextBlock Text="搜索" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="支持剧名、题材、演员、角色名" Style="{StaticResource PageSubtitle}" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid>
+        <TextBox x:Name="SearchBox" Height="44" Padding="42,0,12,0"
+                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                 ToolTip="Enter 搜索" />
+        <TextBlock Text="&#xE721;" Style="{StaticResource IconGlyph}" FontSize="15"
+                   Foreground="{StaticResource TextTertiaryBrush}" Margin="14,0,0,0"
+                   IsHitTestVisible="False" />
+        <TextBlock Text="输入剧名、题材或演员" Style="{StaticResource MetaText}" Margin="42,0,0,0"
+                   VerticalAlignment="Center" IsHitTestVisible="False"
+                   Visibility="{Binding SearchQuery, Converter={StaticResource ZeroToVis}}" />
+      </Grid>
+      <Button Grid.Column="1" Content="清除" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+              Command="{Binding ClearSearchModeCommand}" />
+      <Button Grid.Column="2" Content="搜索" Style="{StaticResource AccentButton}" Margin="8,0,0,0"
+              Padding="22,0" Command="{Binding SearchCommand}" />
+    </Grid>
+
+    <!-- 未搜索: 热搜 + 历史 -->
+    <Grid Grid.Row="2" Visibility="{Binding IsSearchMode, Converter={StaticResource InverseBoolToVis}}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <TextBlock Text="实时热搜榜" Style="{StaticResource CardTitle}" />
+          <ListBox ItemsSource="{Binding RankItems}" ItemTemplate="{StaticResource RankRowTemplate}" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <TextBlock Text="搜索历史" Style="{StaticResource CardTitle}" />
+          <WrapPanel>
+            <RadioButton Content="重生" Style="{StaticResource GenreChipStyle}" GroupName="SearchHistory" />
+            <RadioButton Content="逆袭" Style="{StaticResource GenreChipStyle}" GroupName="SearchHistory" />
+            <RadioButton Content="甜宠" Style="{StaticResource GenreChipStyle}" GroupName="SearchHistory" />
+            <RadioButton Content="悬疑" Style="{StaticResource GenreChipStyle}" GroupName="SearchHistory" />
+          </WrapPanel>
+          <TextBlock Text="点结果看全宽详情, 再点即播" Style="{StaticResource MetaText}"
+                     Margin="0,16,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- 搜索后: 结果全宽列表 -->
+    <Grid Grid.Row="2" Visibility="{Binding IsSearchMode, Converter={StaticResource BoolToVis}}">
+      <ListBox ItemsSource="{Binding SearchResults}" SelectedItem="{Binding SelectedSearchResult}"
+               ItemTemplate="{StaticResource SearchResultTemplate}" />
+      <TextBlock Text="没有找到相关内容，换个关键词试试" Style="{StaticResource SubText}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Visibility="{Binding SearchResults.Count, Converter={StaticResource ZeroToVis}}" />
+    </Grid>
+  </Grid>
+</UserControl>

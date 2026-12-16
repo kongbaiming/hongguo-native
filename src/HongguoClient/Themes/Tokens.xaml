@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:conv="clr-namespace:HongguoClient.Converters">
+
+  <!-- 设计契约：对齐 hongguo-win/DESIGN-SPEC.md 与 Tokens.xaml（WinUI → WPF） -->
+
+  <!-- 值转换器放在 Tokens 里: 被 Themes/DataTemplates 的延迟模板引用, 必须先于它合并加载 -->
+  <conv:StringToImageSourceConverter x:Key="StringToImage" />
+  <conv:PositiveIntToVisibilityConverter x:Key="PositiveToVis" />
+  <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
+  <conv:ZeroToVisibilityConverter x:Key="ZeroToVis" />
+  <conv:FirstCharConverter x:Key="FirstChar" />
+  <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+
+  <!-- 色彩：全应用只用一个红；金色点缀；绿色仅成功态 -->
+  <Color x:Key="BrandRedColor">#FFEF4A41</Color>
+  <Color x:Key="BrandRedHoverColor">#FFFF6157</Color>
+  <Color x:Key="BrandRedPressedColor">#FFD82F2F</Color>
+  <SolidColorBrush x:Key="BrandRedBrush" Color="{StaticResource BrandRedColor}" />
+  <SolidColorBrush x:Key="BrandRedHoverBrush" Color="{StaticResource BrandRedHoverColor}" />
+  <SolidColorBrush x:Key="BrandRedPressedBrush" Color="{StaticResource BrandRedPressedColor}" />
+  <SolidColorBrush x:Key="BrandRedSoftBrush" Color="#28EF4A41" />
+  <SolidColorBrush x:Key="BrandRedFaintBrush" Color="#12EF4A41" />
+
+  <SolidColorBrush x:Key="GoldBrush" Color="#FFE9B23F" />
+  <SolidColorBrush x:Key="GoldSoftBrush" Color="#2EE9B23F" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#FF3AC47B" />
+  <SolidColorBrush x:Key="SuccessSoftBrush" Color="#263AC47B" />
+
+  <SolidColorBrush x:Key="SurfaceBaseBrush" Color="#FF131318" />
+  <SolidColorBrush x:Key="SurfaceLayerBrush" Color="#FF1C1C23" />
+  <SolidColorBrush x:Key="SurfaceCardBrush" Color="#FF24242C" />
+  <SolidColorBrush x:Key="SurfaceCardHoverBrush" Color="#FF30303A" />
+  <SolidColorBrush x:Key="SurfaceDisabledBrush" Color="#FF24242C" />
+
+  <SolidColorBrush x:Key="StrokeSubtleBrush" Color="#22FFFFFF" />
+  <SolidColorBrush x:Key="StrokeStrongBrush" Color="#3DFFFFFF" />
+  <SolidColorBrush x:Key="DividerBrush" Color="#10FFFFFF" />
+
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFF3F3F4" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FFC2C2CC" />
+  <SolidColorBrush x:Key="TextTertiaryBrush" Color="#FF9A9AA8" />
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="#FFFFFFFF" />
+
+  <SolidColorBrush x:Key="StageBaseBrush" Color="#FF0D0D10" />
+  <SolidColorBrush x:Key="StageScrimBrush" Color="#8C000000" />
+  <SolidColorBrush x:Key="StageOverlayBrush" Color="#47FFFFFF" />
+  <SolidColorBrush x:Key="StageOverlayHoverBrush" Color="#73FFFFFF" />
+  <SolidColorBrush x:Key="ScrimBrush" Color="#8C000000" />
+  <SolidColorBrush x:Key="ToastBackgroundBrush" Color="#F2141418" />
+  <SolidColorBrush x:Key="CoverFallbackBrush" Color="#FF24242C" />
+
+  <LinearGradientBrush x:Key="CoverGradientSample" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#FF5B1620" Offset="0" />
+    <GradientStop Color="#FF1D0A11" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="BrandMarkBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#FFFF6157" Offset="0" />
+    <GradientStop Color="#FFD82F2F" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="TitleBarFadeBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#0BFFFFFF" Offset="0" />
+    <GradientStop Color="#00FFFFFF" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="PosterScrimBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#00000000" Offset="0" />
+    <GradientStop Color="#99000000" Offset="0.62" />
+    <GradientStop Color="#E6000000" Offset="1" />
+  </LinearGradientBrush>
+
+  <!-- v2 剧场式横幅: 左侧文字压在封面渐变上 -->
+  <LinearGradientBrush x:Key="HeroScrimBrush" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#F2131318" Offset="0" />
+    <GradientStop Color="#B8131318" Offset="0.58" />
+    <GradientStop Color="#33131318" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="HeroGlowBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#FFEF4A41" Offset="0" />
+    <GradientStop Color="#FF7E2320" Offset="1" />
+  </LinearGradientBrush>
+  <!-- 字体与字阶 -->
+  <FontFamily x:Key="TypeFamily">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+  <FontFamily x:Key="TypeFamilyDisplay">Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI</FontFamily>
+  <!-- 图标专用：勿与正文混用。按钮 Content 字符串会套隐式 TextBlock 样式把字体改回正文，图标必须走 IconGlyph -->
+  <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+  <sys:Double x:Key="FontSizeDisplay">32</sys:Double>
+  <sys:Double x:Key="FontSizeTitleL">26</sys:Double>
+  <sys:Double x:Key="FontSizeTitleM">20</sys:Double>
+  <sys:Double x:Key="FontSizeSection">15</sys:Double>
+  <sys:Double x:Key="FontSizeBody">13.5</sys:Double>
+  <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+  <sys:Double x:Key="FontSizeMicro">11</sys:Double>
+
+  <!-- 间距与圆角 -->
+  <sys:Double x:Key="SpaceXXS">4</sys:Double>
+  <sys:Double x:Key="SpaceXS">8</sys:Double>
+  <sys:Double x:Key="SpaceS">12</sys:Double>
+  <sys:Double x:Key="SpaceM">16</sys:Double>
+  <sys:Double x:Key="SpaceL">20</sys:Double>
+  <sys:Double x:Key="SpaceXL">24</sys:Double>
+  <sys:Double x:Key="SpaceXXL">32</sys:Double>
+
+  <CornerRadius x:Key="RadiusXS">6</CornerRadius>
+  <CornerRadius x:Key="RadiusSM">10</CornerRadius>
+  <CornerRadius x:Key="RadiusMD">14</CornerRadius>
+  <CornerRadius x:Key="RadiusLG">18</CornerRadius>
+
+  <sys:Double x:Key="PosterWidth">132</sys:Double>
+  <sys:Double x:Key="NavRailWidth">214</sys:Double>
+  <sys:Double x:Key="NavRailCompactWidth">60</sys:Double>
+  <sys:Double x:Key="SidePanelWidth">286</sys:Double>
+  <sys:Double x:Key="ControlHeight">36</sys:Double>
+  <sys:Double x:Key="TitleBarHeight">46</sys:Double>
+  <sys:Double x:Key="PlayerControlHeight">38</sys:Double>
+
+  <!-- 兼容旧资源键：现有播放器与控件仍引用这些名字 -->
+  <SolidColorBrush x:Key="CanvasBrush" Color="#FF131318" />
+  <SolidColorBrush x:Key="CardBrush" Color="#FF24242C" />
+  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#FF1C1C23" />
+  <SolidColorBrush x:Key="RailBrush" Color="#FF131318" />
+  <SolidColorBrush x:Key="TextBrush" Color="#FFF3F3F4" />
+  <SolidColorBrush x:Key="SubTextBrush" Color="#FFC2C2CC" />
+  <SolidColorBrush x:Key="MutedTextBrush" Color="#FF9A9AA8" />
+  <SolidColorBrush x:Key="LineBrush" Color="#22FFFFFF" />
+  <SolidColorBrush x:Key="HoverBrush" Color="#0EFFFFFF" />
+  <SolidColorBrush x:Key="SelectedBrush" Color="#16FFFFFF" />
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#FFEF4A41" />
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FFFF6157" />
+  <SolidColorBrush x:Key="PrimarySoftBrush" Color="#28EF4A41" />
+  <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FFFF6157" />
+  <SolidColorBrush x:Key="RankGoldBrush" Color="#FFE9B23F" />
+  <SolidColorBrush x:Key="CoverPlaceholderBrush" Color="#FF24242C" />
+  <SolidColorBrush x:Key="DangerBgBrush" Color="#FF3A1A1A" />
+  <SolidColorBrush x:Key="DangerTextBrush" Color="#FFFFB4A8" />
+
+  <FontFamily x:Key="AppFont">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+  <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI</FontFamily>
+
+  <SolidColorBrush x:Key="PlayerChromeBrush" Color="#CC141418" />
+  <SolidColorBrush x:Key="PlayerChromeAltBrush" Color="#F21B1B1F" />
+  <SolidColorBrush x:Key="PlayerTextBrush" Color="#FFF3F3F4" />
+  <SolidColorBrush x:Key="PlayerSubTextBrush" Color="#D9A6A6B2" />
+  <SolidColorBrush x:Key="PlayerHoverBrush" Color="#22FFFFFF" />
+  <SolidColorBrush x:Key="PlayerSelectedBrush" Color="#33EF4A41" />
+
+</ResourceDictionary>

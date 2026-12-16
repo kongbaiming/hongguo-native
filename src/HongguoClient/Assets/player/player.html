@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>播放</title>
+  <style>
+    :root {
+      /* 与 Themes/Tokens.xaml 对齐：StageBase / Surface / BrandRed */
+      --stage: #0d0d10;
+      --surface: #1c1c23;
+      --card: #24242c;
+      --accent: #ef4a41;
+      --accent-hover: #ff6157;
+      --accent-pressed: #d82f2f;
+      --text: #f3f3f4;
+      --muted: #c2c2cc;
+      --faint: rgba(255,255,255,0.10);
+      --stroke: rgba(255,255,255,0.14);
+    }
+    html, body {
+      margin: 0; height: 100%; background: var(--stage); overflow: hidden;
+      font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+      user-select: none; color: var(--text);
+    }
+    #stage { position: absolute; inset: 0; background: var(--stage); cursor: pointer; }
+    video {
+      width: 100%; height: 100%; background: #000;
+      object-fit: contain; display: block;
+    }
+    #chrome {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 36px 16px 12px;
+      background: linear-gradient(180deg, transparent 0%, rgba(13,13,16,0.55) 36%, rgba(13,13,16,0.92) 100%);
+      opacity: 0; transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    #chrome.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #seek {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 3px; border-radius: 2px; outline: none;
+      background: rgba(255,255,255,0.22); margin: 0 0 12px; cursor: pointer;
+      display: block;
+    }
+    #seek::-webkit-slider-runnable-track {
+      height: 3px; border-radius: 2px; background: rgba(255,255,255,0.22);
+    }
+    #seek::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(239,74,65,0.35);
+      margin-top: -4.5px;
+    }
+    .rows { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 12px;
+      flex-wrap: nowrap; min-width: 0;
+    }
+    .row .grow { flex: 1; min-width: 8px; }
+    button.ctl, select.ctl {
+      height: 30px; min-width: 30px; border: 1px solid var(--stroke); border-radius: 8px;
+      background: rgba(36,36,44,0.88); color: var(--text);
+      padding: 0 10px; cursor: pointer; font-size: 12px;
+      white-space: nowrap; flex: 0 0 auto; box-sizing: border-box;
+    }
+    button.ctl:hover, select.ctl:hover {
+      background: rgba(48,48,58,0.95); border-color: rgba(239,74,65,0.45);
+    }
+    button.ctl.primary {
+      background: var(--accent); border-color: transparent; color: #fff;
+      font-weight: 600; min-width: 56px;
+    }
+    button.ctl.primary:hover { background: var(--accent-hover); }
+    button.ctl.primary:active { background: var(--accent-pressed); }
+    button.ctl:disabled { opacity: 0.45; cursor: default; }
+    #time {
+      color: var(--muted); min-width: 96px; font-variant-numeric: tabular-nums;
+      white-space: nowrap; flex: 0 0 auto;
+    }
+    #volume { accent-color: var(--accent); width: 88px; flex: 0 0 auto; }
+    #centerHint {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(13,13,16,0.62); color: #fff; font-size: 28px;
+      border: 1px solid rgba(239,74,65,0.35);
+      display: none; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    #centerHint.show { display: flex; }
+
+    /* 小窗：双行紧凑底栏，避免「上一集」被裁成「上」；还原/关闭交给 WPF 顶栏 */
+    body.pip #chrome {
+      padding: 22px 10px 10px;
+    }
+    body.pip .rows { gap: 6px; }
+    body.pip .row { gap: 6px; }
+    body.pip button.ctl, body.pip select.ctl {
+      height: 28px; padding: 0 11px; font-size: 12px; border-radius: 7px;
+      min-width: 44px;
+    }
+    body.pip button.ctl.primary { min-width: 52px; }
+    body.pip #btnPrev, body.pip #btnNext { min-width: 52px; letter-spacing: 0.5px; }
+    body.pip #time { min-width: 0; font-size: 11px; }
+    body.pip #volume { width: 72px; }
+    body.pip #seek { margin-bottom: 8px; }
+    body.pip .pip-hide { display: none !important; }
+    body.pip #rowTools { justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <video id="video" preload="auto"></video>
+    <div id="centerHint">▶</div>
+    <div id="chrome">
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" />
+      <div class="rows">
+        <div class="row" id="rowMain">
+          <button class="ctl primary" id="btnPlay" type="button" title="播放/暂停">播放</button>
+          <button class="ctl" id="btnPrev" type="button" title="上一集" data-full="上一集" data-pip="上集">上一集</button>
+          <button class="ctl" id="btnNext" type="button" title="下一集" data-full="下一集" data-pip="下集">下一集</button>
+          <span id="time">00:00 / --:--</span>
+          <span class="grow"></span>
+          <button class="ctl" id="btnMute" type="button" title="静音">静音</button>
+          <input id="volume" type="range" min="0" max="100" value="90" />
+        </div>
+        <div class="row" id="rowTools">
+          <button class="ctl" id="btnDanmaku" type="button" title="弹幕">弹</button>
+          <select class="ctl" id="speed" title="倍速">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <select class="ctl" id="quality" title="清晰度">
+            <option value="">自动</option>
+          </select>
+          <span class="grow pip-hide"></span>
+          <button class="ctl" id="btnEpisodes" type="button" title="选集">选集</button>
+          <button class="ctl" id="btnPip" type="button" title="小窗播放">小窗</button>
+          <button class="ctl" id="btnFs" type="button" title="全屏">全屏</button>
+          <button class="ctl primary" id="btnExit" type="button" title="退出播放">退出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="hls.min.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

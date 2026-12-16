@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>QrRenderCheck</AssemblyName>
+    <RootNamespace>QrRenderCheck</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 编码器 + 渲染器都引, 校验的是「真正画到屏幕上的像素」 -->
+    <Compile Include="..\..\src\HongguoClient\Qr\*.cs" LinkBase="Qr" />
+  </ItemGroup>
+
+</Project>

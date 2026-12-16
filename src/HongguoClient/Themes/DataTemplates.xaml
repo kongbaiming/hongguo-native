@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 共享数据模板：海报、榜单、搜索、追剧、剧集、评论。页面只负责编排。 -->
+  <DataTemplate x:Key="NavItemTemplate">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Column="0" Style="{StaticResource NavIcon}" Text="{Binding Glyph}" />
+      <TextBlock Grid.Column="1" Style="{StaticResource NavLabel}" Text="{Binding Label}" />
+      <Border Grid.Column="2" MinWidth="20" Height="18" CornerRadius="9" Background="{StaticResource BrandRedSoftBrush}" Padding="5,0" Visibility="{Binding Badge, Converter={StaticResource PositiveToVis}}">
+        <TextBlock Text="{Binding Badge}" FontSize="10" Foreground="{StaticResource BrandRedHoverBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+      </Border>
+    </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="NavItemCompactTemplate">
+    <Grid ToolTip="{Binding Label}" HorizontalAlignment="Center">
+      <TextBlock Style="{StaticResource NavIcon}" Text="{Binding Glyph}" Margin="0" HorizontalAlignment="Center" />
+      <Border Width="7" Height="7" CornerRadius="4" Background="{StaticResource BrandRedBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4,2,0,0" Visibility="{Binding Badge, Converter={StaticResource PositiveToVis}}" />
+    </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="PosterCardTemplate">
+    <Button Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" Height="Auto" HorizontalContentAlignment="Stretch" Command="{Binding DataContext.OpenDetailRankCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" ToolTip="点击查看详情">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <!-- 无位移动画；不要 BitmapCache——异步封面到位前会把空白态冻在缓存里 -->
+          <StackPanel x:Name="Root" Width="132" Margin="0,0,14,18">
+            <Border Width="132" Height="198" CornerRadius="{StaticResource RadiusSM}" Background="{StaticResource CoverGradientSample}" ClipToBounds="True">
+              <Grid>
+                <Image Source="{Binding CoverUrl, Converter={StaticResource StringToImage}}" Stretch="UniformToFill"
+                       RenderOptions.BitmapScalingMode="LowQuality" />
+                <TextBlock Text="{Binding TitleGlyph}" FontSize="72" FontWeight="Bold" Foreground="#26FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-4,-16" IsHitTestVisible="False" />
+                <Border x:Name="HoverVeil" Background="#66000000" Visibility="Collapsed">
+                  <Border Width="46" Height="46" CornerRadius="23" Background="#E6FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE768;" Style="{StaticResource IconGlyph}" FontSize="19" Foreground="{StaticResource BrandRedPressedBrush}" />
+                  </Border>
+                </Border>
+                <Border x:Name="RankBadge" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,8,0,0" Padding="7,2" CornerRadius="8" Visibility="Collapsed">
+                  <TextBlock x:Name="RankBadgeText" Text="{Binding Rank}" FontSize="11" FontWeight="Bold" Foreground="White" />
+                </Border>
+                <Border Background="{StaticResource PosterScrimBrush}" VerticalAlignment="Bottom" Height="92" />
+                <TextBlock Text="{Binding Title}" Margin="10,12,10,0" FontSize="14" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" MaxHeight="72" TextTrimming="CharacterEllipsis" />
+                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" CornerRadius="5" Padding="6,1" Background="#80000000">
+                  <TextBlock Text="{Binding MetaText}" FontSize="11" Foreground="#E0FFFFFF" />
+                </Border>
+              </Grid>
+            </Border>
+            <TextBlock Text="{Binding Title}" Margin="0,8,0,0" FontSize="12.5" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding MetaText}" Style="{StaticResource MetaText}" Margin="0,2,0,0" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="HoverVeil" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <DataTrigger Binding="{Binding Rank}" Value="1">
+              <Setter TargetName="RankBadge" Property="Visibility" Value="Visible" />
+              <Setter TargetName="RankBadge" Property="Background" Value="{StaticResource BrandRedBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Rank}" Value="2">
+              <Setter TargetName="RankBadge" Property="Visibility" Value="Visible" />
+              <Setter TargetName="RankBadge" Property="Background" Value="#CCFF6157" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Rank}" Value="3">
+              <Setter TargetName="RankBadge" Property="Visibility" Value="Visible" />
+              <Setter TargetName="RankBadge" Property="Background" Value="#99FF6157" />
+            </DataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Button.Template>
+    </Button>
+  </DataTemplate>
+  <DataTemplate x:Key="RankRowTemplate">
+    <Grid Margin="0,0,0,6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="28" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Column="0" Text="{Binding Rank}" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="22" />
+      <Border Grid.Column="1" Width="48" Height="72" CornerRadius="7" Background="{StaticResource CoverGradientSample}" ClipToBounds="True">
+        <Grid>
+          <Image Source="{Binding CoverUrl, Converter={StaticResource StringToImage}}" Stretch="UniformToFill" />
+          <TextBlock Text="{Binding TitleGlyph}" FontSize="30" FontWeight="Bold" Foreground="#33FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,-4" />
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="2" Margin="12,0,4,0" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" />
+        <TextBlock Text="{Binding MetaText}" Style="{StaticResource MetaText}" Margin="0,5,0,0" />
+      </StackPanel>
+    </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="SearchResultTemplate">
+    <Grid Margin="0,0,0,6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Width="48" Height="72" CornerRadius="7" Background="{StaticResource CoverGradientSample}" ClipToBounds="True">
+        <Grid>
+          <Image Source="{Binding CoverUrl, Converter={StaticResource StringToImage}}" Stretch="UniformToFill" />
+          <TextBlock Text="{Binding TitleGlyph}" FontSize="30" FontWeight="Bold" Foreground="#33FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,-4" />
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock Text="{Binding MetaText}" Style="{StaticResource MetaText}" Margin="0,4,0,0" />
+        <TextBlock Text="{Binding TagsText}" Style="{StaticResource MetaText}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+      <Button Grid.Column="2" Content="播放" Style="{StaticResource GhostButton}" Height="30" Padding="10,0" VerticalAlignment="Center" Command="{Binding DataContext.OpenAndPlaySearchCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+    </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="ContinueCardTemplate">
+    <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,10" Height="Auto" Cursor="Hand" HorizontalContentAlignment="Stretch" Command="{Binding DataContext.OpenAndPlayWatchlistCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" ToolTip="继续观看">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Bd" Style="{StaticResource CardStyle}" Padding="14">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border x:Name="HoverPlay" Width="34" Height="34" CornerRadius="17" Background="#E6FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False">
+                <TextBlock Text="&#xE768;" Style="{StaticResource IconGlyph}" FontSize="14" Foreground="{StaticResource BrandRedPressedBrush}" />
+              </Border>
+              <DockPanel>
+                <Border DockPanel.Dock="Right" Width="26" Height="26" CornerRadius="13" Background="{StaticResource BrandRedSoftBrush}" HorizontalAlignment="Right">
+                  <TextBlock Text="&#xE102;" Style="{StaticResource IconGlyph}" FontSize="11" Foreground="{StaticResource BrandRedHoverBrush}" />
+                </Border>
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+              </DockPanel>
+              <TextBlock Grid.Row="1" Style="{StaticResource MetaText}" Margin="0,10,0,0">
+                <Run Text="看到第 " />
+                <Run Text="{Binding FromEpisode, Mode=OneWay}" />
+                <Run Text=" / " />
+                <Run Text="{Binding EpisodeCount, Mode=OneWay}" />
+                <Run Text=" 集" />
+              </TextBlock>
+              <ProgressBar Grid.Row="2" Margin="0,10,0,0" Height="3" Value="{Binding FromEpisode, Mode=OneWay}" Maximum="{Binding EpisodeCount, Mode=OneWay}" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceCardHoverBrush}" />
+              <Setter TargetName="HoverPlay" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Button.Template>
+    </Button>
+  </DataTemplate>
+  <!-- 选集 Chip: 由外层 ListBox 负责选中态与方向键导航；本地 Style 去掉隐式 Foreground，才能继承选中白字 -->
+  <DataTemplate x:Key="EpisodeChipTemplate">
+    <TextBlock Text="{Binding Label}" FontSize="12.5" Margin="2,0"
+               HorizontalAlignment="Center" VerticalAlignment="Center">
+      <TextBlock.Style>
+        <Style TargetType="TextBlock">
+          <Setter Property="FontFamily" Value="{StaticResource TypeFamily}" />
+        </Style>
+      </TextBlock.Style>
+    </TextBlock>
+  </DataTemplate>
+  <DataTemplate x:Key="CommentTemplate">
+    <Border Style="{StaticResource CommentCardStyle}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="32" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource SurfaceCardBrush}" VerticalAlignment="Top">
+          <TextBlock Text="{Binding Avatar}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+          <DockPanel>
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Time}" Style="{StaticResource MetaText}" />
+          </DockPanel>
+          <TextBlock Text="{Binding Text}" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </DataTemplate>
+</ResourceDictionary>

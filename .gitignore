@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+publish/
+tmp/
+TestResults/
+*.user
+*.suo
+.vs/
+
+# Local runtime / logs
+*.log
+logs/
+
+# Dev probe scratch (tools/ 下的临时抓取与探测脚本不属于产品源码)
+/tools/
+/experiments/
+/docs/shots/
+/tests/account_media_probe.py
+
+# Third-party SDK assets, device identities and local secrets (never redistribute)
+/src/HongguoClient/Assets/playback-sdk/
+*.dpapi
+.env
+__pycache__/
+*.pyc
+
+# IDE / local agent notes
+.workbuddy/
+.idea/
+.vscode/
